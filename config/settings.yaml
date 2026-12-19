@@ -1,0 +1,38 @@
+llm:
+  enabled: true
+  model: "qwen2.5:7b"          # smaller/faster: "llama3.2:3b"
+  host: "http://localhost:11434"
+
+browser:
+  kind: "playwright"           # "playwright" (real Chromium) or "http" (plain download)
+  headless: true               # false = watch the agent click through the shops
+  delay_s: 1.0                 # polite pause between page loads
+
+cache:
+  folder: ".cache"
+  mode: "use"                  # use | off | only (only = offline, repeatable experiments)
+
+agent:
+  products_per_store: 5        # how many product pages to open per shop
+  enough_offers: 12            # stop early when this many good offers are found...
+  min_shops: 2                 # ...and at least this many shops were visited
+  time_budget_s: 240
+  min_match: 0.45              # drop offers whose title fits the request worse than this
+  weights:                     # utility function U = sum(w_i * criterion_i)
+    price: 0.45
+    match: 0.40
+    stock: 0.10
+    trust: 0.05
+
+learning:                      # reward function + learned shop order (multi-armed bandit)
+  enabled: true
+  file: "learning/q_values.json"
+  alpha: 0.2                   # learning rate
+  epsilon: 0.3                 # exploration at the start
+  epsilon_min: 0.05
+  epsilon_decay: 0.97          # per episode, per product category
+  q0: 3.0                      # optimistic initial value: every shop gets tried
+  # reward r = good_offers - page_cost*pages - fail_penalty*[failed] + best_bonus*[gave best offer]
+  page_cost: 0.2
+  fail_penalty: 2.0
+  best_bonus: 2.0

@@ -1,0 +1,24 @@
+# Add a shop = add 4 lines. {query} is replaced with the search text.
+# Open each search_url in your browser once to check it still works.
+stores:
+  - name: eMAG
+    domain: emag.bg
+    search_url: "https://www.emag.bg/search/{query}"
+    priority: 1
+  - name: Technopolis
+    domain: technopolis.bg
+    search_url: "https://www.technopolis.bg/bg/search?query={query}"
+    priority: 2
+  - name: Ozone
+    domain: ozone.bg
+    search_url: "https://www.ozone.bg/instantsearchplus/result/?q={query}"
+    priority: 3
+  - name: Ardes
+    domain: ardes.bg
+    search_url: "https://ardes.bg/products?q={query}"
+    priority: 4
+  - name: Desktop.bg
+    domain: desktop.bg
+    search_url: "https://desktop.bg/search?q={query}"
+    priority: 5
+    enabled: false             # example of a switched-off shop
