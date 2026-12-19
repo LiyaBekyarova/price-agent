@@ -1,0 +1,5 @@
+[
+  {"query": "монитор 27 144hz до 200 евро", "must_contain": ["27"], "max_price": 200},
+  {"query": "безжична мишка logitech до 40 евро", "must_contain": ["logitech"], "max_price": 40},
+  {"query": "ssd 1tb nvme до 90 евро", "must_contain": ["1tb"], "max_price": 90}
+]
