@@ -1,0 +1,8 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+learning/
+learning_curve.png
+_latest.zip
