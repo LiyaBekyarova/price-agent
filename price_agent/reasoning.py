@@ -11,22 +11,32 @@ from .models import Goal, Offer, ProductGroup, Store
 
 BGN_PER_EUR = 1.95583           # fixed conversion rate (Bulgaria uses the euro since 2026)
 STOPWORDS = {"до", "под", "над", "евтин", "евтина", "евтино", "най", "добър", "добра", "искам",
-             "търся", "за", "с", "и", "в", "на", "лв", "лева", "евро", "eur", "€", "от", "между"}
+             "търся", "за", "с", "и", "в", "на", "лв", "лева", "евро", "eur", "€", "от", "между",
+             "не", "повече", "по-малко", "поне", "максимум", "минимум", "най-много"}
 
 
 # ---------- 1. Goal formulation ----------
+
+NUM = r"(\d+(?:[.,]\d+)?)"
+MAX_RE = re.compile(r"(?:не\s+повече\s+от|най-много|максимум|до|под|max|<)\s*" + NUM)
+MIN_RE = re.compile(r"(?:не\s+по-малко\s+от|поне|минимум|над|от|min|>)\s*" + NUM)
+CURRENCY = r"\s*(?:лв\.?|лева|bgn|евро|eur|€)?"
+
 
 def parse_query_rules(query: str) -> Goal:
     """Rule-based parser (used by the baseline agent and when no LLM is running)."""
     q = query.lower()
     max_price = min_price = None
-    if m := re.search(r"(?:до|под|max|<)\s*(\d+(?:[.,]\d+)?)", q):
+    rest = q
+    if m := MAX_RE.search(q):
         max_price = float(m.group(1).replace(",", "."))
-    if m := re.search(r"(?:над|от|min|>)\s*(\d+(?:[.,]\d+)?)", q):
+        rest = q[:m.start()] + " " + q[m.end():]
+    if m := MIN_RE.search(rest):
         min_price = float(m.group(1).replace(",", "."))
-    if max_price and re.search(r"\b(лв|лева|bgn)\b", q):
-        max_price /= BGN_PER_EUR
-    cleaned = re.sub(r"(?:до|под|над|от|max|min)\s*\d+(?:[.,]\d+)?\s*(?:лв\.?|лева|евро|eur|€)?", " ", q)
+    if re.search(r"(?<!\w)(лв|лева|bgn)(?!\w)", q):
+        max_price = max_price / BGN_PER_EUR if max_price else max_price
+        min_price = min_price / BGN_PER_EUR if min_price else min_price
+    cleaned = re.sub(MIN_RE.pattern + CURRENCY, " ", re.sub(MAX_RE.pattern + CURRENCY, " ", q))
     words = [w for w in re.findall(r"[\w\-\"]+", cleaned) if w not in STOPWORDS]
     return Goal(raw_query=query, search_text=" ".join(words), keywords=words,
                 max_price=max_price, min_price=min_price)
@@ -86,11 +96,32 @@ def model_codes(title: str) -> set[str]:
     return {c for c in codes if len(c) >= 6 and not SPEC_RE.match(c)}
 
 
+STORAGE_RE = re.compile(r"(?<![\w.,])(\d+)\s*(gb|tb)(?!\w)", re.I)
+VARIANT_WORDS = {"max", "plus", "mini", "ultra", "lite", "pro", "fe", "air"}
+
+
+def storage_sizes(text: str) -> set[int]:
+    sizes = set()
+    for n, unit in STORAGE_RE.findall(text):
+        gb = int(n) * 1000 if unit.lower() == "tb" else int(n)
+        sizes.add(gb // 1024 * 1000 if gb >= 1024 and gb % 1024 == 0 else gb)
+    return sizes
+
+
+def variant_words(title: str) -> set[str]:
+    return VARIANT_WORDS & set(re.findall(r"[a-z]+", title.lower()))
+
+
 def same_product_belief(a: Offer, b: Offer) -> float:
     """Probability-like score (0..1) that a and b are the same product."""
     ca, cb = model_codes(a.title), model_codes(b.title)
     if ca and cb:
         return 0.97 if ca & cb else 0.05
+    sa, sb = storage_sizes(a.title), storage_sizes(b.title)
+    if sa and sb and max(sa) != max(sb):
+        return 0.05
+    if variant_words(a.title) != variant_words(b.title):
+        return 0.05
     return fuzz.token_set_ratio(a.title.lower(), b.title.lower()) / 100
 
 
@@ -116,9 +147,15 @@ def match_score(goal: Goal, title: str) -> float:
     if not goal.keywords:
         return 1.0
     t = title.lower()
+    sizes = storage_sizes(t)
+    wanted = [storage_sizes(k) for k in goal.keywords if STORAGE_RE.fullmatch(k.strip())]
+    if sizes and any(not (w & sizes) for w in wanted):
+        return 0.0
 
     def has(k: str) -> bool:
         k = k.lower()
+        if STORAGE_RE.fullmatch(k.strip()):
+            return bool(storage_sizes(k) & sizes)
         if k.isdigit():                        # "27" must be a whole number, not part of 1270
             return re.search(rf"(?<!\d){k}(?![\d])", t) is not None
         return k in t

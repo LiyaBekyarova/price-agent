@@ -31,6 +31,7 @@ class Store:
     search_url: str                        # contains {query}
     domain: str
     priority: int = 1
+    browser: str | None = None
 
 
 @dataclass

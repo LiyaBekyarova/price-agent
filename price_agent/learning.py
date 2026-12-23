@@ -43,7 +43,7 @@ class ShopBandit:
     def __init__(self, path: str = "learning/q_values.json", alpha: float = 0.2,
                  epsilon: float = 0.3, epsilon_min: float = 0.05, epsilon_decay: float = 0.97,
                  q0: float = 3.0, seed: int | None = None):
-        # q0 > 0 = optimistic start: untried shops look attractive, so each gets tried
+        # q0 = initial value of an untried shop; 3.0 is neutral, about 6 would be optimistic
         self.path = Path(path)
         self.alpha, self.eps0, self.eps_min, self.decay, self.q0 = alpha, epsilon, epsilon_min, epsilon_decay, q0
         self.rng = random.Random(seed)

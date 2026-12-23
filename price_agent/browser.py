@@ -34,16 +34,25 @@ class PageCache:
         self._path(url).write_text(html, encoding="utf-8")
 
 
+BOT_CHECK = ("Един момент...", "Just a moment...", "Проверка за сигурност", "cf-challenge", "challenge-platform")
+
+
+def is_bot_check(html: str) -> bool:
+    return len(html) < 100_000 and any(mark in html for mark in BOT_CHECK)
+
+
 class BaseBrowser:
     def __init__(self, cache: PageCache, delay: float = 1.0):
         self.cache, self.delay = cache, delay   # delay = politeness pause between requests
 
     def open(self, url: str) -> str | None:
         if (html := self.cache.get(url)) is not None:
-            return html
+            return None if is_bot_check(html) else html
         if self.cache.mode == "only":
             return None
         html = self._download(url)
+        if html and is_bot_check(html):
+            return None
         if html:
             self.cache.put(url, html)
             time.sleep(self.delay)

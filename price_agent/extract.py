@@ -22,10 +22,23 @@ PRICE_RE = re.compile(r"(\d{1,3}(?:[  .]\d{3})*(?:[.,]\d{1,2})?)\s*(€|EUR|е�
 
 # ---------- search results page -> product links ----------
 
+def _keyword_hits(goal: Goal, text: str) -> int:
+    t = text.lower()
+    count = 0
+    for k in goal.keywords:
+        k = k.lower()
+        if k.isdigit():
+            count += re.search(rf"(?<!\d){k}(?!\d)", t) is not None
+        else:
+            count += k in t
+    return count
+
+
 def find_product_links(html: str, page_url: str, domain: str, goal: Goal, k: int = 5) -> list[str]:
     """Pick the k links whose text best matches the goal (heuristic, no LLM needed)."""
     soup = BeautifulSoup(html, "html.parser")
     scored: dict[str, float] = {}
+    hits: dict[str, int] = {}
     query = " ".join(goal.keywords) or goal.search_text
     for a in soup.find_all("a", href=True):
         text = " ".join(a.get_text(" ", strip=True).split()) or a.get("title", "")
@@ -36,8 +49,13 @@ def find_product_links(html: str, page_url: str, domain: str, goal: Goal, k: int
             continue
         score = fuzz.token_set_ratio(query.lower(), text.lower())
         scored[url] = max(score, scored.get(url, 0))
+        hits[url] = max(_keyword_hits(goal, text), hits.get(url, 0))
     best = sorted(scored, key=scored.get, reverse=True)
-    return [u for u in best if scored[u] >= 50][:k]
+    links = [u for u in best if scored[u] >= 50][:k]
+    need = max(2, -(-2 * len(goal.keywords) // 3))
+    extra = [u for u in sorted(scored, key=lambda u: (hits[u], scored[u]), reverse=True)
+             if u not in links and hits[u] >= need]
+    return (links + extra)[:k]
 
 
 # ---------- product page -> Offer ----------
@@ -95,6 +113,35 @@ def from_jsonld(soup: BeautifulSoup, url: str, store: str) -> Offer | None:
     return None
 
 
+CURRENCY_RE = r"\s*(€|EUR|евро|лв\.?|BGN)"
+
+
+def _currency_code(token: str) -> str:
+    return "BGN" if token.lower().startswith(("лв", "bgn")) else "EUR"
+
+
+def _currency_in_text(text: str, price: float | None) -> str | None:
+    if price is not None:
+        whole, cents = f"{price:.2f}".split(".")
+        groups = []
+        while whole:
+            groups.insert(0, whole[-3:])
+            whole = whole[:-3]
+        number = r"[\s\u00a0.]?".join(groups)
+        fraction = rf"\s*[.,]\s*{cents}" if cents != "00" else r"(?:\s*[.,]\s*00?)?"
+        found = {_currency_code(m.group(1))
+                 for m in re.finditer(rf"(?<![\d.,]){number}{fraction}{CURRENCY_RE}", text, re.I)}
+        if len(found) == 1:
+            return found.pop()
+    codes = [_currency_code(m.group(2)) for m in PRICE_RE.finditer(text)]
+    if not codes:
+        return None
+    eur = codes.count("EUR")
+    if eur * 2 == len(codes):
+        return None
+    return "EUR" if eur * 2 > len(codes) else "BGN"
+
+
 def from_llm(soup: BeautifulSoup, url: str, store: str, llm: LocalLLM) -> Offer | None:
     if not llm.enabled:
         return None
@@ -106,17 +153,23 @@ def from_llm(soup: BeautifulSoup, url: str, store: str, llm: LocalLLM) -> Offer 
         f"URL: {url}\nPAGE TEXT:\n{text}")
     if not isinstance(data, dict) or parse_price(data.get("price")) is None:
         return None
-    return Offer(store=store, title=str(data.get("title", "")), price=parse_price(data["price"]),
-                 url=url, currency=data.get("currency", "EUR"), in_stock=data.get("in_stock"),
+    price = parse_price(data["price"])
+    currency = _currency_in_text(text, price) or data.get("currency") or "EUR"
+    return Offer(store=store, title=str(data.get("title", "")), price=price,
+                 url=url, currency=currency, in_stock=data.get("in_stock"),
                  source="llm")
 
 
 def _title(soup: BeautifulSoup) -> str:
-    h1 = soup.find("h1")
-    if h1:
-        return " ".join(h1.get_text(" ", strip=True).split())
-    og = soup.find("meta", property="og:title")
-    return og.get("content", "").strip() if og else ""
+    title = next((t for h1 in soup.find_all("h1") if (t := " ".join(h1.get_text(" ", strip=True).split()))), "")
+    if not title:
+        og = soup.find("meta", property="og:title")
+        title = og.get("content", "").strip() if og else ""
+    desc = soup.find("meta", property="og:description") or soup.find("meta", attrs={"name": "description"})
+    desc = " ".join((desc.get("content") or "").split()) if desc else ""
+    if title and desc.startswith(title) and len(desc) > len(title):
+        return desc[:160]
+    return title
 
 
 def from_meta(soup: BeautifulSoup, url: str, store: str) -> Offer | None:
@@ -137,7 +190,17 @@ def from_meta(soup: BeautifulSoup, url: str, store: str) -> Offer | None:
 
 
 BAD_PRICE_CLASS = re.compile(r"old|strike|before|initial|was|rrp|regular|month|install|vnoski|"
-                             r"credit|leasing|delivery|shipping|voucher|bonus", re.I)
+                             r"credit|leasing|delivery|shipping|voucher|bonus|hide|hidden|cart", re.I)
+PRICE_CLASS = re.compile("price", re.I)
+
+
+def _bad_ancestor(el) -> bool:
+    for parent in el.parents:
+        if parent.name in ("body", "html", "[document]"):
+            return False
+        if BAD_PRICE_CLASS.search(" ".join(parent.get("class", []))):
+            return True
+    return False
 
 
 def _price_from_element(el) -> float | None:
@@ -157,9 +220,9 @@ def from_price_class(soup: BeautifulSoup, url: str, store: str) -> Offer | None:
     title = _title(soup)
     if not title:
         return None
-    for el in soup.find_all(class_=re.compile("price", re.I)):
+    for el in soup.find_all(class_=PRICE_CLASS):
         classes = " ".join(el.get("class", []))
-        if BAD_PRICE_CLASS.search(classes) or el.find_parent(class_=BAD_PRICE_CLASS):
+        if BAD_PRICE_CLASS.search(classes) or _bad_ancestor(el) or el.find(class_=PRICE_CLASS):
             continue
         price = _price_from_element(el)
         if price and price >= 1:
@@ -171,7 +234,7 @@ def from_regex(soup: BeautifulSoup, url: str, store: str) -> Offer | None:
     """Last resort: first price-looking text. Unreliable, so it gets low trust."""
     title = _title(soup)
     m = PRICE_RE.search(soup.get_text(" ", strip=True))
-    if not title or not m:
+    if not title or not m or (parse_price(m.group(1)) or 0) < 1:
         return None
     cur = "BGN" if m.group(2).lower().startswith(("лв", "bgn")) else "EUR"
     return Offer(store=store, title=title, price=parse_price(m.group(1)),

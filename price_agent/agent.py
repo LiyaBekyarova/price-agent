@@ -7,7 +7,7 @@ from urllib.parse import quote_plus
 
 import yaml
 
-from .browser import PageCache, make_browser
+from .browser import HttpBrowser, PageCache, make_browser
 from .extract import extract_offer, find_product_links
 from .learning import ShopBandit, category_of, shop_reward
 from .llm import LocalLLM
@@ -32,6 +32,7 @@ class PriceAgent:
         cache = PageCache(settings["cache"]["folder"], settings["cache"]["mode"])
         self.browser = make_browser(settings["browser"]["kind"], cache,
                                     settings["browser"]["delay_s"], settings["browser"]["headless"])
+        self.http = HttpBrowser(cache, settings["browser"]["delay_s"])
         self.planner = Planner(stores, settings["agent"]["enough_offers"],
                                settings["agent"]["time_budget_s"],
                                settings["agent"].get("min_shops", 1))
@@ -64,7 +65,8 @@ class PriceAgent:
         for store in order:
             url = store.search_url.format(query=quote_plus(goal.search_text))
             self.say(f"[act] {store.name}: open search {url}")
-            html = self.browser.open(url)                                      # ACT
+            browser = self.http if store.browser == "http" else self.browser
+            html = browser.open(url)                                           # ACT
             visits[store.name] = {"pages": 1, "failed": not html}
             if not html:
                 self.say(f"[perceive] {store.name}: page not available, skipping")
@@ -74,7 +76,7 @@ class PriceAgent:
             self.say(f"[perceive] {store.name}: {len(links)} candidate products")
             for link in links:
                 visits[store.name]["pages"] += 1
-                page = self.browser.open(link)
+                page = browser.open(link)
                 offer = extract_offer(page, link, store.name, self.llm) if page else None
                 if not offer:
                     continue

@@ -19,9 +19,17 @@ class LocalLLM:
 
     def _is_up(self) -> bool:
         try:
-            return requests.get(f"{self.host}/api/tags", timeout=2).ok
-        except requests.RequestException:
+            r = requests.get(f"{self.host}/api/tags", timeout=2)
+            r.raise_for_status()
+            names = {m.get("name", "") for m in r.json().get("models", [])}
+        except (requests.RequestException, ValueError):
             return False
+        wanted = self.model if ":" in self.model else f"{self.model}:latest"
+        if wanted in names:
+            return True
+        print(f"[llm] model '{self.model}' is not installed in Ollama "
+              f"(run: ollama pull {self.model}) - continuing without LLM")
+        return False
 
     def ask_json(self, system: str, user: str) -> dict | list | None:
         """Ask the model and force a JSON answer. Returns None on any failure."""

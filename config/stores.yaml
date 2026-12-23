@@ -17,8 +17,8 @@ stores:
     domain: ardes.bg
     search_url: "https://ardes.bg/products?q={query}"
     priority: 4
+    browser: http
   - name: Desktop.bg
     domain: desktop.bg
     search_url: "https://desktop.bg/search?q={query}"
     priority: 5
-    enabled: false             # example of a switched-off shop

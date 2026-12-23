@@ -1,0 +1,1036 @@
+{
+ "goal_parsing": [
+  {
+   "q": "монитор 27 144hz до 200 евро",
+   "s": 16.783818006515503,
+   "llm": [
+    "монитор 27 144hz",
+    [
+     "монитор",
+     "27",
+     "144hz"
+    ],
+    200,
+    null
+   ],
+   "rules": [
+    "монитор 27 144hz",
+    [
+     "монитор",
+     "27",
+     "144hz"
+    ],
+    200.0,
+    null
+   ]
+  },
+  {
+   "q": "мишка безжична до 40 евро",
+   "s": 11.500817060470581,
+   "llm": [
+    "мишка безжична до 40 евро",
+    [
+     "мишка",
+     "bezjichna"
+    ],
+    40,
+    null
+   ],
+   "rules": [
+    "мишка безжична",
+    [
+     "мишка",
+     "безжична"
+    ],
+    40.0,
+    null
+   ]
+  },
+  {
+   "q": "слушалки bluetooth до 80 евро",
+   "s": 8.542541980743408,
+   "llm": [
+    "слушалки bluetooth до 80 евро",
+    [
+     "蓝牙",
+     "耳塞"
+    ],
+    80,
+    null
+   ],
+   "rules": [
+    "слушалки bluetooth",
+    [
+     "слушалки",
+     "bluetooth"
+    ],
+    80.0,
+    null
+   ]
+  },
+  {
+   "q": "безжична мишка logitech до 40 евро",
+   "s": 10.026782989501953,
+   "llm": [
+    "безжична мишка logitech",
+    [
+     "безжична",
+     "мишка",
+     "logitech"
+    ],
+    40,
+    null
+   ],
+   "rules": [
+    "безжична мишка logitech",
+    [
+     "безжична",
+     "мишка",
+     "logitech"
+    ],
+    40.0,
+    null
+   ]
+  },
+  {
+   "q": "ssd 1tb nvme до 90 евро",
+   "s": 10.436232089996338,
+   "llm": [
+    "ssd 1tb nvme",
+    [
+     "ssd",
+     "1tb",
+     "nvme"
+    ],
+    90,
+    null
+   ],
+   "rules": [
+    "ssd 1tb nvme",
+    [
+     "ssd",
+     "1tb",
+     "nvme"
+    ],
+    90.0,
+    null
+   ]
+  },
+  {
+   "q": "клавиатура механична до 60 евро",
+   "s": 10.239996194839478,
+   "llm": [
+    "клавиатура механична",
+    [
+     "клавиатура",
+     "механична"
+    ],
+    60.0,
+    null
+   ],
+   "rules": [
+    "клавиатура механична",
+    [
+     "клавиатура",
+     "механична"
+    ],
+    60.0,
+    null
+   ]
+  },
+  {
+   "q": "търся евтин лаптоп за ученик под 1000 лева",
+   "s": 11.237374067306519,
+   "llm": [
+    "евтин лаптоп за ученик",
+    [
+     "лаптоп",
+     "за ученик"
+    ],
+    51.35,
+    null
+   ],
+   "rules": [
+    "лаптоп ученик",
+    [
+     "лаптоп",
+     "ученик"
+    ],
+    511.29188119621847,
+    null
+   ]
+  },
+  {
+   "q": "искам тихи слушалки за офис, не повече от 150 лв",
+   "s": 9.6215181350708,
+   "llm": [
+    "тихи слушалки за офис",
+    [
+     "тихи",
+     "слушалки",
+     "офис"
+    ],
+    76.42,
+    null
+   ],
+   "rules": [
+    "тихи слушалки офис не повече",
+    [
+     "тихи",
+     "слушалки",
+     "офис",
+     "не",
+     "повече"
+    ],
+    null,
+    150.0
+   ]
+  }
+ ],
+ "model_as_sensor_39_pages": [
+  {
+   "dom": "technopolis.bg",
+   "truth": 289.0,
+   "llm": 499.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor LENOVO Legion 32Q-2C 68F5GACBEU",
+   "h1": "Монитор LENOVO Legion 32Q-2C 68F5GACBEU 0.272 мм, 178°/178°,",
+   "s": 50.6
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 599.0,
+   "llm": 599.0,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": null,
+   "title": "Фотоапарат Mirrorless Canon EOS R50, 24.2MP, 4K + 18-45 мм о",
+   "h1": "Фотоапарат Mirrorless Canon EOS R50, 24.2MP, 4K + 18-45 мм о",
+   "s": 63.7
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 42.9,
+   "llm": 124.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "ГЛАВА CANON PG-595 XL BLACK 9.7 ML",
+   "h1": "ГЛАВА CANON PG-595 XL BLACK 9.7 ML",
+   "s": 54.1
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 97.0,
+   "llm": 300.0,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": true,
+   "title": "Гейминг монитор Philips - Evnia, 27'', 144Hz, 0.5ms, IPS, Ad",
+   "h1": "Гейминг монитор Philips - Evnia, 27'', 144Hz, 0.5ms, IPS, Ad",
+   "s": 55.7
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 919.0,
+   "llm": 699.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Цифров фотоапарат CANON POWERSHOT G7X III SILVER",
+   "h1": "Цифров фотоапарат CANON POWERSHOT G7X III SILVER 20.2 MPx, О",
+   "s": 54.8
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 999.0,
+   "llm": 0.0,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": false,
+   "title": "fotoaparat canon powershot g7x mark iii battery kit silver",
+   "h1": "Компактен фотоапарат Canon - Powershot G7x Mark III Battery ",
+   "s": 52.3
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 859.0,
+   "llm": 1099.9,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor GIGABYTE AORUS FO27Q5P",
+   "h1": "Монитор GIGABYTE AORUS FO27Q5P 0.233 мм, 178°/178°, QD-OLED,",
+   "s": 58.2
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 186.11,
+   "llm": 186.11,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": true,
+   "title": "Монитор Acer VG270KL1bmiipx 144Hz 4K IPS 27инча Черен",
+   "h1": "Монитор Acer VG270KL1bmiipx 144Hz 4K IPS 27инча Черен",
+   "s": 60.7
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 1022.0,
+   "llm": 1299.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Цифров фотоапарат CANON POWERSHOT G7X MK III VLOG KIT",
+   "h1": "Цифров фотоапарат CANON POWERSHOT G7X MK III VLOG KIT 20.1 M",
+   "s": 47.6
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 202.47,
+   "llm": 149.99,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Стойка за монитор ACT - AC8370, 32-70″, 50 kg, черна",
+   "h1": "Стойка за монитор ACT - AC8370, 32-70″, 50 kg, черна",
+   "s": 60.8
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 89.0,
+   "llm": 49.9,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Монитор Viltrox - DC-50, 5'', черен",
+   "h1": "Монитор Viltrox - DC-50, 5'', черен",
+   "s": 46.9
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 194.99,
+   "llm": 219.1,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Монитор Gaming Samsung Odyssey G5 G50F, 32\", QHD (2560x1440)",
+   "h1": "Монитор Gaming Samsung Odyssey G5 G50F, 32\", QHD (2560x1440)",
+   "s": 71.6
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 1643.48,
+   "llm": 1643.48,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Дигитален фотоапарат Canon PowerShot G7 X Mark III, 20 MP, 4",
+   "h1": "Дигитален фотоапарат Canon PowerShot G7 X Mark III, 20 MP, 4",
+   "s": 70.3
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 89.1,
+   "llm": 89.1,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Монитор Gaming LG UltraGear™ G4 24G411A-B, 24'', FHD (1920x1",
+   "h1": "Монитор Gaming LG UltraGear™ G4 24G411A-B, 24'', FHD (1920x1",
+   "s": 79.3
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 649.0,
+   "llm": 0.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Безоглъдален фотоапарат Canon - EOS R50, RF-S 18-45mm, f/4.5",
+   "h1": "Безогледален фотоапарат Canon - EOS R50, RF-S 18-45mm, f/4.5",
+   "s": 57.0
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 104.0,
+   "llm": 599.0,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": true,
+   "title": "Гейминг монитор AOC – 27B36X, 27'', 144Hz, 4ms, IPS",
+   "h1": "Гейминг монитор AOC – 27B36X, 27'', 144Hz, 4ms, IPS",
+   "s": 60.5
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 120.64,
+   "llm": 146.67,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": true,
+   "title": "Монитор Acer SA272UP1bmipx 144Hz QHD IPS 27инча Черен",
+   "h1": "Монитор Acer SA272UP1bmipx 144Hz QHD IPS 27инча Черен",
+   "s": 68.1
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 150.7,
+   "llm": 150.7,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Монитор Gaming LG UltraGear™ 27GQ50F-B, 27\", Full HD (1920x1",
+   "h1": "Монитор Gaming LG UltraGear™ 27GQ50F-B, 27\", Full HD (1920x1",
+   "s": 56.4
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 109.9,
+   "llm": 399.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor LG U4 27U411B-B",
+   "h1": "Монитор LG U4 27U411B-B 0.311 мм, 178°/ 178°, IPS, 27.0 \", 6",
+   "s": 18.5
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 919.0,
+   "llm": 699.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Цифров фотоапарат CANON POWERSHOT G7X III BK",
+   "h1": "Цифров фотоапарат CANON POWERSHOT G7X III BK 20.2 MPx, ОПТИЧ",
+   "s": 18.6
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 945.38,
+   "llm": 0.0,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": false,
+   "title": "Компактен фотоапарат Canon - Powershot G7X Mark III, черен",
+   "h1": "Компактен фотоапарат Canon - Powershot G7X Mark III, черен",
+   "s": 20.2
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 69.99,
+   "llm": 69.99,
+   "cur": "BGN",
+   "stock": true,
+   "true_stock": null,
+   "title": "Монитор Gaming AOC 24G50F, 23.8\", FHD (1920×1080), Fast IPS,",
+   "h1": "Монитор Gaming AOC 24G50F, 23.8\", FHD (1920×1080), Fast IPS,",
+   "s": 48.7
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 349.0,
+   "llm": 409.99,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Монитор Gaming Samsung Odyssey OLED G5 G50SF, 27\", QHD (2560",
+   "h1": "Монитор Gaming Samsung Odyssey OLED G5 G50SF, 27\", QHD (2560",
+   "s": 5002.0
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 89.0,
+   "llm": 349.9,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Asrock - Challenger CL27FFB Gaming Monitor 27''",
+   "h1": "Гейминг монитор Asrock - Challenger CL27FFB, 27'', 144Hz, 1m",
+   "s": 1037.6
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 89.0,
+   "llm": 89.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Монитор Gaming LG UltraGear G4 27G411A-B, FHD (1920×1080), I",
+   "h1": "Монитор Gaming LG UltraGear G4 27G411A-B, FHD (1920×1080), I",
+   "s": 992.2
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 99.99,
+   "llm": 0.0,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor - Acer KB272P6BI, 27'', 144Hz, 1ms, IPS, FreeSync",
+   "h1": "Монитор Acer - KB272P6BI, 27'', 144Hz, 1ms, IPS, FreeSync",
+   "s": 120.0
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 115.0,
+   "llm": 459.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor DELL SE2726HG",
+   "h1": "Монитор DELL SE2726HG 0.311 мм, 178°/178°, IPS, 27.0 \", 68.6",
+   "s": 1018.4
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 679.0,
+   "llm": 1499.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Гейминг монитор Samsung – Odyssey G6 G60SF, 27'', QHD, 500Hz",
+   "h1": "Гейминг монитор Samsung – Odyssey G6 G60SF, 27'', QHD, 500Hz",
+   "s": 1011.3
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 399.0,
+   "llm": 1899.9,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor SAMSUNG Odyssey OLED G5 LS27FG500SUXEN",
+   "h1": "Монитор SAMSUNG Odyssey OLED G5 LS27FG500SUXEN 0.233 мм, 178",
+   "s": 970.1
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 529.0,
+   "llm": 679.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor ASUS ROG Strix XG27AQWMG",
+   "h1": "Монитор ASUS ROG Strix XG27AQWMG 0.229 мм, 178°/178°, OLED, ",
+   "s": 657.8
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 129.9,
+   "llm": 399.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor LG UltraGear G4 27G411B-B",
+   "h1": "Монитор LG UltraGear G4 27G411B-B 0.311 мм, 178°/ 178°, IPS,",
+   "s": 1077.3
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 109.9,
+   "llm": 399.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor LG UltraGear G4 24G411B-B",
+   "h1": "Монитор LG UltraGear G4 24G411B-B 0.275 мм, 178°/178°, IPS, ",
+   "s": 15.6
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 399.0,
+   "llm": 1399.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Monitor DELL ALIENWARE AW2725QF",
+   "h1": "Монитор DELL ALIENWARE AW2725QF 0.155 мм, 178°/178°, IPS, 27",
+   "s": 1893.0
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 1995.0,
+   "llm": 1995.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Компактен фотоапарат Canon PowerShot G7 X MK III, kit vloggi",
+   "h1": "Компактен фотоапарат Canon PowerShot G7 X MK III, kit vloggi",
+   "s": 669.7
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 84.99,
+   "llm": 84.99,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Монитор Gaming AOC 27G50F, 27\", FHD (1920×1080), Fast IPS, 1",
+   "h1": "Монитор Gaming AOC 27G50F, 27\", FHD (1920×1080), Fast IPS, 1",
+   "s": 1080.0
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 439.0,
+   "llm": 439.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Фотоапарат Mirrorless Canon EOS R100 + Обектив RF-S 18-45 мм",
+   "h1": "Фотоапарат Mirrorless Canon EOS R100 + Обектив RF-S 18-45 мм",
+   "s": 1893.4
+  },
+  {
+   "dom": "ozone.bg",
+   "truth": 92.64,
+   "llm": 92.64,
+   "cur": "EUR",
+   "stock": null,
+   "true_stock": true,
+   "title": "Гейминг монитор Acer - EK271P0bi, 27'', FHD, 144Hz, 1ms, VA,",
+   "h1": "Гейминг монитор Acer - EK271P0bi, 27'', FHD, 144Hz, 1ms, VA,",
+   "s": 682.5
+  },
+  {
+   "dom": "technopolis.bg",
+   "truth": 209.0,
+   "llm": 349.0,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": true,
+   "title": "Смарт Монитор SAMSUNG LS27CM500EUXDU",
+   "h1": "Смарт Монитор SAMSUNG LS27CM500EUXDU 0.311 мм, 178°/178°, VA",
+   "s": 16.9
+  },
+  {
+   "dom": "emag.bg",
+   "truth": 1643.49,
+   "llm": 1643.49,
+   "cur": "BGN",
+   "stock": null,
+   "true_stock": null,
+   "title": "Компактен фотоапарат Canon PowerShot G7 X Mark III, 20.1MP, ",
+   "h1": "Компактен фотоапарат Canon PowerShot G7 X Mark III, 20.1MP, ",
+   "s": 936.0
+  }
+ ],
+ "six_queries_with_model": [
+  {
+   "query": "монитор 27 144hz до 200 евро",
+   "seconds": 1005.5,
+   "log": "[goal] search='монитор 27 144hz' keywords=['монитор', '27', '144hz'] max=200 EUR | LLM=on\n[plan] state='монитор' exploit (eps=0.00): eMAG -> Technopolis -> Ozone -> Ardes\n[act] eMAG: open search https://www.emag.bg/search/%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80+27+144hz\n[perceive] eMAG: 5 candidate products\n   - Монитор Gaming LG UltraGear G4 27G411A-B, FHD (1920×1080), I | 109.99 EUR | via css | kept\n   - Монитор Gaming Samsung Odyssey OLED G5 G50SF, 27\", QHD (2560 | 365.0 EUR | via css | rejected (constraints)\n   - Монитор Acer EK271P0bi, 27'' VA, FHD (1920x1080), ZeroFrame, | 90.0 EUR | via jsonld | kept\n   - Монитор Gaming LG UltraGear™ G4 24G411A-B, 24'', FHD (1920x1 | 89.46 EUR | via css | kept\n   - Монитор Acer 27\" KA272PAbi - 69cm 27inch ZeroFrame IPS 144Hz | 103.0 EUR | via jsonld | kept\n[act] Technopolis: open search https://www.technopolis.bg/bg/search?query=%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80+27+144hz\n[perceive] Technopolis: 5 candidate products\n   - Монитор SAMSUNG Odyssey G5 LS27HG550EUXEN  0.233 мм, 178°/17 | 179.9 EUR | via jsonld | kept\n   - Монитор SAMSUNG Odyssey G5 LS32HG550EUXEN  0.276 мм, 178°/17 | 209.9 EUR | via jsonld | rejected (constraints)\n   - Gaming Монитор SAMSUNG Odyssey OLED QHD G6 LS27DG610SUXEN  0 | 664.0 EUR | via jsonld | rejected (constraints)\n   - Gaming Монитор SAMSUNG Odyssey G5 LS27FG530EUXEN  0.233 мм,  | 194.0 EUR | via jsonld | kept\n   - Gaming Монитор SAMSUNG Odyssey G5 LS32CG552EUXEN  0.277 мм,  | 306.0 EUR | via jsonld | rejected (constraints)\n[act] Ozone: open search https://www.ozone.bg/instantsearchplus/result/?q=%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80+27+144hz\n[perceive] Ozone: 5 candidate products\n   - Монитор Acer - KB272P6BI, 27'', 144Hz, 1ms, IPS, FreeSync | 99.0 EUR | via jsonld | kept\n   - Гейминг монитор Acer - EK271P0bi, 27'', FHD, 144Hz, 1ms, VA, | 89.99 EUR | via jsonld | kept\n   - Гейминг монитор Asrock - Challenger CL27FFB, 27'', 144Hz, 1m | 99.0 EUR | via jsonld | kept\n   - Монитор MSI - PRO MP271 E14A, 27&quot;, 144Hz, 1ms, FreeSync | 124.81 EUR | via jsonld | kept\n   - Монитор KOORUI – E2712K, 27'', FHD, VA, 144Hz, FreeSync, чер | 84.99 EUR | via jsonld | kept\n[act] Ardes: open search https://ardes.bg/products?q=%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80+27+144hz\n[perceive] Ardes: 5 candidate products\n[reward] eMAG: good=4 pages=6 failed=False best=True -> r=+4.80, Q=3.00\n[reward] Technopolis: good=2 pages=6 failed=False best=False -> r=+0.80, Q=3.00\n[reward] Ozone: good=5 pages=6 failed=False best=False -> r=+3.80, Q=3.00\n[reward] Ardes: good=0 pages=6 failed=False best=False -> r=-1.20, Q=3.00\n[reward] episode total R=+8.20\n",
+   "explanation": "Лучшата оферта е монитор Acer EK271P0bi за 90.0 ЕУР. Той има най-висока ползитивна стойност и е по-дешен от другите опции, които подхвърлят вашата цена граница.\n\nМонитор KOORUI E2712K за 84.99 ЕУР е втори优选的选项是Acer EK271P0bi，价格为90.0欧元。它具有最高的性价比，并且在您的预算范围内。\n\nKOORUI E2712K显示器虽然价格稍低，但其性价比略逊一筹。",
+   "goal": [
+    "монитор 27 144hz",
+    [
+     "монитор",
+     "27",
+     "144hz"
+    ],
+    200
+   ],
+   "groups": [
+    [
+     {
+      "store": "eMAG",
+      "title": "Монитор Acer EK271P0bi, 27'' VA, FHD (1920x1080), ZeroFrame, FreeSync, 144Hz HDMI, 1ms, 100M:1, 250 nits, 99% sRGB, 1x HDMI 1.4, 1x VGA, BlueLightShield, Tilt, VESA, Black UM.HE1EE.011",
+      "price": 90.0,
+      "source": "jsonld",
+      "match": 0.95,
+      "utility": 0.959,
+      "url": "https://www.emag.bg/monitor-acer-ek271p0bi-27-va-fhd-1920x1080-zeroframe-freesync-144hz-hdmi-1ms-100m-1-250-nits-99-srgb-1x-hdmi-1-4-1x-vga-bluelightshield-tilt-vesa-black-um-he1ee-011/pd/DQRT242BM/",
+      "in_stock": true
+     },
+     {
+      "store": "Ozone",
+      "title": "Гейминг монитор Acer - EK271P0bi, 27'', FHD, 144Hz, 1ms, VA, FreeSync",
+      "price": 89.99,
+      "source": "jsonld",
+      "match": 0.8,
+      "utility": 0.901,
+      "url": "https://www.ozone.bg/product/acer-ek271p0bi-27-fhd-1920x1080-va-144hz-100m-1-250-nits-4ms-gtg-1ms-vrb-99-srgb-hdmi-1-4-vga-freesync-bluelightshield-zeroframe-tilt-vesa-energy-class-d-black-2y/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Монитор KOORUI – E2712K, 27'', FHD, VA, 144Hz, FreeSync, черен",
+      "price": 84.99,
+      "source": "jsonld",
+      "match": 0.8,
+      "utility": 0.922,
+      "url": "https://www.ozone.bg/product/monitor-koorui-27-e2712k-fhd-27-fhd-1920-x-1080-144hz-ips-5ms-16-9-hdmi-d-sub-freesync/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "eMAG",
+      "title": "Монитор Acer 27\" KA272PAbi - 69cm 27inch ZeroFrame IPS 144Hz 16:9 1ms VRB 250nits VGA HDMI FreeSync EU MPRII Black UM.HX2EE.A28",
+      "price": 103.0,
+      "source": "jsonld",
+      "match": 0.95,
+      "utility": 0.905,
+      "url": "https://www.emag.bg/monitor-acer-27-ka272pabi-69cm-27inch-zeroframe-ips-144hz-16-9-1ms-vrb-250nits-vga-hdmi-freesync-eu-mprii-black-um-hx2ee-a28/pd/D1WR737BM/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Монитор Acer - KB272P6BI, 27'', 144Hz, 1ms, IPS, FreeSync",
+      "price": 99.0,
+      "source": "jsonld",
+      "match": 0.8,
+      "utility": 0.864,
+      "url": "https://www.ozone.bg/product/monitor-monitor-acer-27w-kb272p6bi-ips-144hz/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Гейминг монитор Asrock - Challenger CL27FFB, 27'', 144Hz, 1ms, FreeSync",
+      "price": 99.0,
+      "source": "jsonld",
+      "match": 0.8,
+      "utility": 0.864,
+      "url": "https://www.ozone.bg/product/asrock-cl27ffb-gaming-monitor-27-fhd-1920x1080-ips-anti-glare-144-hz-16-9-1500-1-300-nits/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "eMAG",
+      "title": "Монитор Gaming LG UltraGear™ G4 24G411A-B, 24'', FHD (1920x1080), IPS, 144Hz (O/C), 5ms (GtG), AMD FreeSync™, NVIDIA G-Sync™ съвместимост, VRR, Crosshair, HDR 10, OverClocking, HDMI 2.0, DP 1.4, Черен",
+      "price": 89.46,
+      "source": "css",
+      "match": 0.78,
+      "utility": 0.834,
+      "url": "https://www.emag.bg/monitor-gaming-lg-ultrageartm-g4-24g411a-b-24-fhd-1920x1080-ips-144hz-o-c-5ms-gtg-amd-freesynctm-nvidia-g-synctm-syvmestimost-vrr-crosshair-hdr-10-overclocking-hdmi-2-0-dp-1-4-cheren-24g411a-b-aeu/pd/DS0YJQ3BM/",
+      "in_stock": null
+     }
+    ],
+    [
+     {
+      "store": "eMAG",
+      "title": "Монитор Gaming LG UltraGear G4 27G411A-B, FHD (1920×1080), IPS, 144Hz (OC), 5ms (GTG), 1ms MBR, 250 cd/m², sRGB 99%, HDR10, Flicker-Free, NVIDIA G-SYNC Compatible, AMD FreeSync, HDMI, DP 1.4, Аудио изход, Наклон, VESA 100×100 мм, Черен",
+      "price": 109.99,
+      "source": "css",
+      "match": 0.95,
+      "utility": 0.816,
+      "url": "https://www.emag.bg/monitor-gaming-lg-ultragear-g4-27g411a-b-fhd-1920-1080-ips-144hz-oc-5ms-gtg-1ms-mbr-250-cd-m-srgb-99-hdr10-flicker-free-nvidia-g-sync-compatible-amd-freesync-hdmi-dp-1-4-audio-izhod-naklon-vesa-100-10/pd/D3YW952BM/",
+      "in_stock": null
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Монитор MSI - PRO MP271 E14A, 27&quot;, 144Hz, 1ms, FreeSync, FHD, черен",
+      "price": 124.81,
+      "source": "jsonld",
+      "match": 0.8,
+      "utility": 0.757,
+      "url": "https://www.ozone.bg/product/msi-monitor-pro-mp271-e14a-27-1ms-144hz-ips-fhd/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Technopolis",
+      "title": "Монитор SAMSUNG Odyssey G5 LS27HG550EUXEN  0.233 мм, 178°/178°, VA, 27.0 &quot;, 68.6 см, 2560x1440, 180.00 Hz, 1.00 ms, HDMI, DisplayPort, BLACK",
+      "price": 179.9,
+      "source": "jsonld",
+      "match": 0.64,
+      "utility": 0.463,
+      "url": "https://www.technopolis.bg/bg/Monitori/Monitor-SAMSUNG-Odyssey-G5-LS27HG550EUXEN/p/515269",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Technopolis",
+      "title": "Gaming Монитор SAMSUNG Odyssey G5 LS27FG530EUXEN  0.233 мм, 178°/178°, IPS, 26.9 &quot;, 68.4 см, 2560x1440, 200.00 Hz, HDMI, DisplayPort, BLACK",
+      "price": 194.0,
+      "source": "jsonld",
+      "match": 0.64,
+      "utility": 0.405,
+      "url": "https://www.technopolis.bg/bg/Monitori/Gaming-Monitor-SAMSUNG-Odyssey-G5-LS27FG530EUXEN/p/509744",
+      "in_stock": true
+     }
+    ]
+   ]
+  },
+  {
+   "query": "мишка безжична до 40 евро",
+   "seconds": 3.9,
+   "log": "[goal] search='мишка безжична до 40 евро' keywords=['мишка', 'bezjichna'] max=40 EUR | LLM=on\n[plan] state='мишка' exploit (eps=0.00): eMAG -> Technopolis -> Ozone -> Ardes\n[act] eMAG: open search https://www.emag.bg/search/%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%B4%D0%BE+40+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] eMAG: page not available, skipping\n[act] Technopolis: open search https://www.technopolis.bg/bg/search?query=%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%B4%D0%BE+40+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] Technopolis: page not available, skipping\n[act] Ozone: open search https://www.ozone.bg/instantsearchplus/result/?q=%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%B4%D0%BE+40+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] Ozone: page not available, skipping\n[act] Ardes: open search https://ardes.bg/products?q=%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%B4%D0%BE+40+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] Ardes: page not available, skipping\n[reward] eMAG: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] Technopolis: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] Ozone: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] Ardes: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] episode total R=-8.80\n",
+   "explanation": "No offers matched the request.",
+   "goal": [
+    "мишка безжична до 40 евро",
+    [
+     "мишка",
+     "bezjichna"
+    ],
+    40
+   ],
+   "groups": []
+  },
+  {
+   "query": "слушалки bluetooth до 80 евро",
+   "seconds": 2.6,
+   "log": "[goal] search='слушалки bluetooth до 80 евро' keywords=['蓝牙', '耳塞'] max=80 EUR | LLM=on\n[plan] state='other' exploit (eps=0.00): eMAG -> Technopolis -> Ozone -> Ardes\n[act] eMAG: open search https://www.emag.bg/search/%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%BB%D0%BA%D0%B8+bluetooth+%D0%B4%D0%BE+80+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] eMAG: page not available, skipping\n[act] Technopolis: open search https://www.technopolis.bg/bg/search?query=%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%BB%D0%BA%D0%B8+bluetooth+%D0%B4%D0%BE+80+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] Technopolis: page not available, skipping\n[act] Ozone: open search https://www.ozone.bg/instantsearchplus/result/?q=%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%BB%D0%BA%D0%B8+bluetooth+%D0%B4%D0%BE+80+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] Ozone: page not available, skipping\n[act] Ardes: open search https://ardes.bg/products?q=%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%BB%D0%BA%D0%B8+bluetooth+%D0%B4%D0%BE+80+%D0%B5%D0%B2%D1%80%D0%BE\n[perceive] Ardes: page not available, skipping\n[reward] eMAG: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] Technopolis: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] Ozone: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] Ardes: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] episode total R=-8.80\n",
+   "explanation": "No offers matched the request.",
+   "goal": [
+    "слушалки bluetooth до 80 евро",
+    [
+     "蓝牙",
+     "耳塞"
+    ],
+    80
+   ],
+   "groups": []
+  },
+  {
+   "query": "безжична мишка logitech до 40 евро",
+   "seconds": 10.7,
+   "log": "[goal] search='безжична мишка logitech' keywords=['безжична', 'мишка', 'logitech'] max=40 EUR | LLM=on\n[plan] state='безжична' exploit (eps=0.00): eMAG -> Technopolis -> Ozone -> Ardes\n[act] eMAG: open search https://www.emag.bg/search/%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+logitech\n[perceive] eMAG: 5 candidate products\n   - Безжична мишка Logitech M196, Розов, Bluetooth | 11.34 EUR | via jsonld | kept\n   - Безжична мишка Gaming Logitech PRO X2 Superstrike, 44000 DPI | 147.99 EUR | via css | rejected (constraints)\n   - Безжична мишка Logitech M171, Wireless, Черен, 1000 dpi | 9.0 EUR | via css | kept\n   - Безжична мишка Logitech M650 L Silent, Bluetooth, 4000 dpi,  | 20.91 EUR | via jsonld | kept\n   - Безжична мишка Logitech MX Master 4 за MAC, Тиха, USB, BT, S | 105.99 EUR | via css | rejected (constraints)\n[act] Technopolis: open search https://www.technopolis.bg/bg/search?query=%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+logitech\n[perceive] Technopolis: 5 candidate products\n   - Безжична Мишка LOGITECH PRO X SUPERLIGHT 2c White 910-007538 | 129.9 EUR | via jsonld | rejected (constraints)\n   - Безжична Мишка LOGITECH PRO X SUPERLIGHT 2 White 910-006638 | 134.9 EUR | via jsonld | rejected (constraints)\n   - Безжична Мишка LOGITECH PRO X SUPERLIGHT 2 Black 910-006630 | 134.9 EUR | via jsonld | rejected (constraints)\n   - Безжична Мишка LOGITECH PRO X SUPERLIGHT 2c Black 910-007531 | 129.9 EUR | via jsonld | rejected (constraints)\n   - Безжична Мишка LOGITECH Pebble Mouse 2 M350s Rose 910-007014 | 17.9 EUR | via jsonld | kept\n[act] Ozone: open search https://www.ozone.bg/instantsearchplus/result/?q=%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+logitech\n[perceive] Ozone: 5 candidate products\n   - Мишка Logitech - M185, оптична, безжична, червена/черна | 9.99 EUR | via jsonld | kept\n   - Мишка Logitech - M196, оптична, безжична, бяла | 8.99 EUR | via jsonld | kept\n   - Мишка Logitech - M185, оптична, безжична, Swift Grey | 10.99 EUR | via jsonld | kept\n   - Мишка Logitech - M196, оптична, безжична, сива | 8.99 EUR | via jsonld | kept\n   - Мишка Logitech - M196, оптична, безжична, розова | 15.33 EUR | via jsonld | kept\n[act] Ardes: open search https://ardes.bg/products?q=%D0%B1%D0%B5%D0%B7%D0%B6%D0%B8%D1%87%D0%BD%D0%B0+%D0%BC%D0%B8%D1%88%D0%BA%D0%B0+logitech\n[perceive] Ardes: 5 candidate products\n[reward] eMAG: good=3 pages=6 failed=False best=False -> r=+1.80, Q=3.00\n[reward] Technopolis: good=1 pages=6 failed=False best=False -> r=-0.20, Q=3.00\n[reward] Ozone: good=5 pages=6 failed=False best=True -> r=+5.80, Q=3.00\n[reward] Ardes: good=0 pages=6 failed=False best=False -> r=-1.20, Q=3.00\n[reward] episode total R=+6.20\n",
+   "explanation": "Лучшата оферта е мишката Logitech M196, оптична, безжична, бяла от Ozone за 8,99 евро, тъй като има най-високата ползово значение и е в наличност в 4 магазина.",
+   "goal": [
+    "безжична мишка logitech",
+    [
+     "безжична",
+     "мишка",
+     "logitech"
+    ],
+    40
+   ],
+   "groups": [
+    [
+     {
+      "store": "Ozone",
+      "title": "Мишка Logitech - M185, оптична, безжична, червена/черна",
+      "price": 9.99,
+      "source": "jsonld",
+      "match": 0.88,
+      "utility": 0.914,
+      "url": "https://www.ozone.bg/product/mishka-logitech-wireless-mouse-m185-red-2-4ghz-n-a-ewr2-10pk-arca-auto/",
+      "in_stock": true
+     },
+     {
+      "store": "Ozone",
+      "title": "Мишка Logitech - M196, оптична, безжична, бяла",
+      "price": 8.99,
+      "source": "jsonld",
+      "match": 0.88,
+      "utility": 0.951,
+      "url": "https://www.ozone.bg/product/mishka-logitech-m196-optichna-bezzhichna-byala/",
+      "in_stock": true
+     },
+     {
+      "store": "Ozone",
+      "title": "Мишка Logitech - M185, оптична, безжична, Swift Grey",
+      "price": 10.99,
+      "source": "jsonld",
+      "match": 0.88,
+      "utility": 0.876,
+      "url": "https://www.ozone.bg/product/logitech-m185-wireless-mouse-swift-grey-ewr2/",
+      "in_stock": true
+     },
+     {
+      "store": "Ozone",
+      "title": "Мишка Logitech - M196, оптична, безжична, сива",
+      "price": 8.99,
+      "source": "jsonld",
+      "match": 0.88,
+      "utility": 0.951,
+      "url": "https://www.ozone.bg/product/mishka-logitech-m196-optichna-bezzhichna-siva/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "eMAG",
+      "title": "Безжична мишка Logitech M171, Wireless, Черен, 1000 dpi",
+      "price": 9.0,
+      "source": "css",
+      "match": 1.0,
+      "utility": 0.94,
+      "url": "https://www.emag.bg/bezzhichna-mishka-logitech-m171-wireless-cheren-1000-dpi-910-004424/pd/DZHDC3BBM/",
+      "in_stock": null
+     }
+    ],
+    [
+     {
+      "store": "eMAG",
+      "title": "Безжична мишка Logitech M196, Розов, Bluetooth",
+      "price": 11.34,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.911,
+      "url": "https://www.emag.bg/bezzhichna-mishka-logitech-m196-rozov-bluetooth-910-007461/pd/DX20XGYBM/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Мишка Logitech - M196, оптична, безжична, розова",
+      "price": 15.33,
+      "source": "jsonld",
+      "match": 0.88,
+      "utility": 0.712,
+      "url": "https://www.ozone.bg/product/mishka-logitech-m196-optichna-bezzhichna-rozova/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Technopolis",
+      "title": "Безжична Мишка LOGITECH Pebble Mouse 2 M350s Rose 910-007014",
+      "price": 17.9,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.664,
+      "url": "https://www.technopolis.bg/bg/Mishki/Bezzhichna-Mishka-LOGITECH-Pebble-Mouse-2-M350s-Rose-910-007014/p/502038",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "eMAG",
+      "title": "Безжична мишка Logitech M650 L Silent, Bluetooth, 4000 dpi, Bolt USB receiver, Graphite",
+      "price": 20.91,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.55,
+      "url": "https://www.emag.bg/bezzhichna-mishka-logitech-m650-l-silent-bluetooth-4000-dpi-bolt-usb-receiver-graphite-910-006236/pd/D135XFMBM/",
+      "in_stock": true
+     }
+    ]
+   ]
+  },
+  {
+   "query": "ssd 1tb nvme до 90 евро",
+   "seconds": 1669.7,
+   "log": "[goal] search='ssd 1tb nvme' keywords=['ssd', '1tb', 'nvme'] max=90 EUR | LLM=on\n[plan] state='ssd' exploit (eps=0.00): eMAG -> Technopolis -> Ozone -> Ardes\n[act] eMAG: open search https://www.emag.bg/search/ssd+1tb+nvme\n[perceive] eMAG: 5 candidate products\n   - SSD диск MSI SPATIUM M450 1TB PCIe 4.0 NVMe M.2 22x80mm | 178.84 EUR | via jsonld | rejected (constraints)\n   - Solid-State Drive (SSD) VERBATIM Vi5000 PCIE4 NVME M.2 SSD 1 | 216.7 EUR | via css | rejected (constraints)\n   - SSD PNY M280CS2241-1TB-RB 1TB M.2 2280 NVMe CS2241 SSD | 178.31 EUR | via jsonld | rejected (constraints)\n   - SSD диск T710 1TB M.2 NVMe 2280 PCIe 5.0, 14900/13700 | 288.8 EUR | via jsonld | rejected (constraints)\n   - Solid State Drive (SSD) MSI SPATIUM M450 PCIe 4.0 NVMe M.2 1 | 190.46 EUR | via css | rejected (constraints)\n[act] Technopolis: open search https://www.technopolis.bg/bg/search?query=ssd+1tb+nvme\n[perceive] Technopolis: 0 candidate products\n[act] Ozone: open search https://www.ozone.bg/instantsearchplus/result/?q=ssd+1tb+nvme\n[perceive] Ozone: 5 candidate products\n   - SSD памет Samsung - 990, 1TB, M.2, NVMe, PCIe 4.0 | 199.0 EUR | via jsonld | rejected (constraints)\n   - SSD памет Samsung - 9100 PRO, 1TB, M.2, NVMe, PCIe 5.0 | 255.0 EUR | via jsonld | rejected (constraints)\n   - SSD памет MSI - Spatium M452, 1TB, M.2, NVMe, PCIe 4.0 | 225.0 EUR | via jsonld | rejected (constraints)\n   - SSD памет Crucial - P310, 1TB, M.2, NVMe, с радиатор | 189.0 EUR | via jsonld | rejected (constraints)\n   - SSD памет Crucial - T705, 1TB, PCIe NVMe Gen5 | 48.57 EUR | via llm | kept\n[act] Ardes: open search https://ardes.bg/products?q=ssd+1tb+nvme\n[perceive] Ardes: page not available, skipping\n[reward] eMAG: good=0 pages=6 failed=False best=False -> r=-1.20, Q=3.00\n[reward] Technopolis: good=0 pages=1 failed=False best=False -> r=-0.20, Q=3.00\n[reward] Ozone: good=1 pages=6 failed=False best=True -> r=+1.80, Q=3.00\n[reward] Ardes: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] episode total R=-1.80\n",
+   "explanation": "Предложението е най-добре, защото стойността е 48.57 ЕУР, която е под 90 ЕУР, и е най-достъпната опция.",
+   "goal": [
+    "ssd 1tb nvme",
+    [
+     "ssd",
+     "1tb",
+     "nvme"
+    ],
+    90
+   ],
+   "groups": [
+    [
+     {
+      "store": "Ozone",
+      "title": "SSD памет Crucial - T705, 1TB, PCIe NVMe Gen5",
+      "price": 48.57,
+      "source": "llm",
+      "match": 0.9,
+      "utility": 0.895,
+      "url": "https://www.ozone.bg/product/ssd-pamet-crucial-t705-1tb-m-2-pcie/",
+      "in_stock": null
+     }
+    ]
+   ]
+  },
+  {
+   "query": "клавиатура механична до 60 евро",
+   "seconds": 12.9,
+   "log": "[goal] search='клавиатура механична' keywords=['клавиатура', 'механична'] max=60.0 EUR | LLM=on\n[plan] state='клавиатура' exploit (eps=0.00): eMAG -> Technopolis -> Ozone -> Ardes\n[act] eMAG: open search https://www.emag.bg/search/%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0+%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0\n[perceive] eMAG: 5 candidate products\n   - Безжична механична клавиатура AULA F75 Pro, персонализирана  | 62.59 EUR | via jsonld | rejected (constraints)\n   - AULA F75 Механична геймърска клавиатура - Harvestor превключ | 70.17 EUR | via jsonld | rejected (constraints)\n   - Механична геймърска клавиатура ATTACK SHARK X68 HE с бързо з | 65.86 EUR | via jsonld | rejected (constraints)\n   - Механична геймърска клавиатура ATTACK SHARK X68 HE, 60% TKL, | 70.41 EUR | via jsonld | rejected (constraints)\n   - Клавиатура Кабелна ергономична компактна механична с 61 клав | 18.0 EUR | via jsonld | kept\n[act] Technopolis: open search https://www.technopolis.bg/bg/search?query=%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0+%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0\n[perceive] Technopolis: 5 candidate products\n   - Компактна Механична Клавиатура GENESIS THOR 430 TKL WS NKG-2 | 69.9 EUR | via jsonld | rejected (constraints)\n   - Компактна Механична Клавиатура GENESIS THOR 660 G2 RGB BLACK | 62.9 EUR | via jsonld | rejected (constraints)\n   - Компактна Механична Клавиатура GENESIS THOR 303 TKL BK RED N | 39.9 EUR | via jsonld | kept\n   - Компактна Механична Клавиатура GENESIS THOR 660 G2 RGB WHITE | 62.9 EUR | via jsonld | rejected (constraints)\n   - Компактна Механична Клавиатура GENESIS THOR 230 TKL WS BK NK | 44.9 EUR | via jsonld | kept\n[act] Ozone: open search https://www.ozone.bg/instantsearchplus/result/?q=%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0+%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0\n[perceive] Ozone: 5 candidate products\n   - Механична клавиатура White Shark - Hamachi, 75%, YUSYA Blue  | 26.99 EUR | via jsonld | kept\n   - Механична клавиатура Fury - Kanabo K2, бяла LED, черна/сива | 16.99 EUR | via jsonld | kept\n   - Механична клавиатура Tracer - Fina 84, Rainbow, черна/сива | 36.99 EUR | via jsonld | kept\n   - Механична клавиатура Corsair - Clipper Pro Mini 60, MGX Hype | 99.99 EUR | via jsonld | rejected (constraints)\n   - Безжична механична клавиатура Corsair - Vanguard 96, MLX Pla | 229.99 EUR | via jsonld | rejected (constraints)\n[act] Ardes: open search https://ardes.bg/products?q=%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0+%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0\n[perceive] Ardes: page not available, skipping\n[reward] eMAG: good=1 pages=6 failed=False best=True -> r=+1.80, Q=3.00\n[reward] Technopolis: good=2 pages=6 failed=False best=False -> r=+0.80, Q=3.00\n[reward] Ozone: good=3 pages=6 failed=False best=False -> r=+1.80, Q=3.00\n[reward] Ardes: good=0 pages=1 failed=True best=False -> r=-2.20, Q=3.00\n[reward] episode total R=+2.20\n",
+   "explanation": "Лучшата оферта е клавиатурата Кабелна ергономична компактна механична с 61 клавиша за лаптоп Mac, PC и Esports. Тя е по-дешава (18.0 EUR) и има висока ползателска стойност (utility 0.98).",
+   "goal": [
+    "клавиатура механична",
+    [
+     "клавиатура",
+     "механична"
+    ],
+    60.0
+   ],
+   "groups": [
+    [
+     {
+      "store": "eMAG",
+      "title": "Клавиатура Кабелна ергономична компактна механична с 61 клавиша, Gaming за лаптоп Mac, PC и Esports, GASKET монтаж, сменяеми (hot-swappable) суичове и капачки на клавиши, RGB фоново осветление",
+      "price": 18.0,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.984,
+      "url": "https://www.emag.bg/klaviatura-kabelna-ergonomichna-kompaktna-mehanichna-s-61-klavisha-gaming-za-laptop-mac-pc-i-esports-gasket-montazh-smenjaemi-hot-swappable-suichove-i-kapachki-na-klavishi-rgb-fonovo-osvetlenie-lsa-kl/pd/DBYRMR3BM/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Механична клавиатура Fury - Kanabo K2, бяла LED, черна/сива",
+      "price": 16.99,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.9,
+      "url": "https://www.ozone.bg/product/fury-fury-gaming-keyboard-kanabo-k2-us-white-backlight-mechanical-black-gray/",
+      "in_stock": false
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Механична клавиатура White Shark - Hamachi, 75%, YUSYA Blue Switches, RGB, черна",
+      "price": 26.99,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.839,
+      "url": "https://www.ozone.bg/product/white-shark-gaming-mechanical-keyboard-hamachi-yusya-5p-blue-switches-english-us-black/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Ozone",
+      "title": "Механична клавиатура Tracer - Fina 84, Rainbow, черна/сива",
+      "price": 36.99,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.678,
+      "url": "https://www.ozone.bg/product/tracer-klaviatura-fina-84/",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Technopolis",
+      "title": "Компактна Механична Клавиатура GENESIS THOR 303 TKL BK RED NKG-1882 с Outemu Red Switches",
+      "price": 39.9,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.631,
+      "url": "https://www.technopolis.bg/bg/Klaviaturi/Kompaktna-Mehanichna-Klaviatura-GENESIS-THOR-303-TKL-BK-RED-NKG-1882-s-Outemu-Red-Switches/p/502664",
+      "in_stock": true
+     }
+    ],
+    [
+     {
+      "store": "Technopolis",
+      "title": "Компактна Механична Клавиатура GENESIS THOR 230 TKL WS BK NKG-2106 Outemu Red Switches",
+      "price": 44.9,
+      "source": "jsonld",
+      "match": 1.0,
+      "utility": 0.55,
+      "url": "https://www.technopolis.bg/bg/Klaviaturi/Kompaktna-Mehanichna-Klaviatura-GENESIS-THOR-230-TKL-WS-BK-NKG-2106-Outemu-Red-Switches/p/504645",
+      "in_stock": true
+     }
+    ]
+   ]
+  }
+ ]
+}
